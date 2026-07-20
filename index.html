@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>matrix-cam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <h1><span id="titleMatrix">MATRIX</span><span id="titleCam" class="accent">_CAM</span></h1>
+    <p class="subtitle">Tu cámara, en código. Todo se procesa en el navegador — nada se sube a ningún servidor.</p>
+  </header>
+
+  <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+  <div class="stage" id="stage">
+    <video id="video" autoplay playsinline muted class="hidden-video"></video>
+    <canvas id="canvas"></canvas>
+
+    <div class="overlay scanlines"></div>
+    <div class="overlay vignette"></div>
+
+    <div id="placeholder" class="placeholder">
+      <button id="startBtn" class="btn btn-primary">▶ Iniciar cámara</button>
+      <p>Se te pedirá permiso para usar tu cámara.</p>
+    </div>
+
+    <div id="silhouetteHint" class="silhouette-hint hidden">
+      SIN FONDO CALIBRADO<br>
+      <span>Sal del encuadre y pulsa "Calibrar fondo" en la pestaña MODO</span>
+    </div>
+
+    <div id="stageToolbar" class="stage-toolbar hidden">
+      <button id="captureBtn" class="icon-btn" title="Capturar foto">📸</button>
+      <button id="recordBtn" class="icon-btn" title="Grabar video">⏺</button>
+      <button id="fullscreenBtn" class="icon-btn" title="Pantalla completa">⛶</button>
+    </div>
+
+    <div id="recIndicator" class="rec-indicator hidden">
+      <span class="rec-dot"></span>REC <span id="recTimer">00:00</span>
+    </div>
+
+    <div id="fps" class="fps hidden">-- FPS</div>
+  </div>
+
+  <div id="controls" class="controls hidden">
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="mode">MODO</button>
+      <button class="tab-btn" data-tab="color">COLOR</button>
+      <button class="tab-btn" data-tab="settings">AJUSTES</button>
+      <button class="tab-btn" data-tab="extra">EXTRA</button>
+    </div>
+
+    <div class="tab-panels">
+
+      <div class="tab-panel active" data-panel="mode">
+        <div class="control-group">
+          <span class="control-label">Modo de renderizado</span>
+          <div class="btn-row" id="modeButtons">
+            <button data-mode="ascii" class="btn mode-btn active">ASCII CAM</button>
+            <button data-mode="rain" class="btn mode-btn">MATRIX RAIN</button>
+            <button data-mode="silhouette" class="btn mode-btn">SILUETA RAIN</button>
+            <button data-mode="edge" class="btn mode-btn">CONTORNO ASCII</button>
+          </div>
+        </div>
+        <div class="control-group" id="silhouetteControls" hidden>
+          <span class="control-label">Silueta</span>
+          <div class="btn-row">
+            <button id="calibrateBtn" class="btn">Calibrar fondo</button>
+          </div>
+          <p class="hint">Sal del encuadre antes de pulsar el botón, así la app aprende cómo es el fondo sin ti.</p>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="color">
+        <div class="control-group">
+          <label class="control-label" for="colorTheme">Tema de color</label>
+          <select id="colorTheme" class="select">
+            <option value="green">Verde clásico</option>
+            <option value="cyan">Cian</option>
+            <option value="amber">Ámbar</option>
+            <option value="red">Rojo centinela</option>
+            <option value="rainbow">Arcoíris (profundidad)</option>
+            <option value="real">Color real</option>
+          </select>
+        </div>
+        <div class="control-group inline">
+          <label class="checkbox-label">
+            <input type="checkbox" id="highlightsToggle" checked>
+            Destellos (cabezas brillantes)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="glowToggle" checked>
+            Brillo / Glow
+          </label>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="settings">
+        <div class="control-group">
+          <label class="control-label" for="cellSize">Tamaño de celda: <span id="cellSizeValue">10</span>px</label>
+          <input type="range" id="cellSize" min="6" max="20" value="10" step="1">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="rainSpeed">Velocidad de lluvia: <span id="rainSpeedValue">1.0</span>x</label>
+          <input type="range" id="rainSpeed" min="0.5" max="3" value="1" step="0.1">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="rainDensity">Densidad de lluvia: <span id="rainDensityValue">2</span></label>
+          <input type="range" id="rainDensity" min="1" max="4" value="2" step="1">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="sensitivity">Sensibilidad (silueta / contorno): <span id="sensitivityValue">28</span></label>
+          <input type="range" id="sensitivity" min="10" max="80" value="28" step="2">
+        </div>
+        <div class="control-group inline">
+          <label class="checkbox-label">
+            <input type="checkbox" id="mirrorToggle" checked>
+            Espejo
+          </label>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="cameraSelect">Cámara</label>
+          <select id="cameraSelect" class="select"></select>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="extra">
+        <div class="control-group">
+          <span class="control-label">Capturas</span>
+          <div class="btn-row">
+            <button id="captureBtn2" class="btn">📸 Capturar foto</button>
+            <button id="recordBtn2" class="btn">⏺ Grabar video</button>
+            <button id="fullscreenBtn2" class="btn">⛶ Pantalla completa</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Sesión</span>
+          <div class="btn-row">
+            <button id="stopBtn" class="btn btn-secondary">■ Detener cámara</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
