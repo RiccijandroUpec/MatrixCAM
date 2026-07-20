@@ -1,64 +1,103 @@
-# matrix-cam
+<div align="center">
 
-Aplicación web de una sola página que convierte el video de tu cámara en un efecto visual estilo **Matrix** en tiempo real, corriendo **100% en el navegador**. No se envía ningún dato a ningún servidor: todo el procesamiento (muestreo de video, cálculo de brillo, renderizado de caracteres) ocurre en el cliente con Canvas 2D.
+<img src="./banner.svg" alt="matrix-cam banner" width="100%">
 
-## Demo / uso
+# 🟢 matrix-cam
 
-1. Abre `index.html` en un navegador moderno (Chrome, Firefox, Edge).
-2. Debe servirse desde `localhost`/`127.0.0.1` o HTTPS — el navegador exige un contexto seguro para `getUserMedia`. Si usas XAMPP, colócalo dentro de `htdocs` y ábrelo como `http://localhost/matrix/`.
-3. Pulsa **"Iniciar cámara"**, concede el permiso y elige modo/color/ajustes desde el panel de pestañas.
+**Convierte el video de tu cámara en un efecto Matrix en tiempo real — 100% en el navegador.**
 
-## Herramientas y tecnologías usadas
+Sin frameworks. Sin backend. Sin dependencias. Sin subir un solo byte a ningún servidor.
 
-Proyecto **vanilla**, sin frameworks, sin bundlers y sin dependencias externas:
+<p>
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+</p>
+<p>
+  <img alt="Canvas API" src="https://img.shields.io/badge/Canvas%20API-000000?style=for-the-badge&logo=html5&logoColor=00FF41">
+  <img alt="getUserMedia" src="https://img.shields.io/badge/WebRTC%20getUserMedia-000000?style=for-the-badge&logo=webrtc&logoColor=00FF41">
+  <img alt="MediaRecorder" src="https://img.shields.io/badge/MediaRecorder%20API-000000?style=for-the-badge&logoColor=00FF41">
+</p>
+<p>
+  <img alt="No frameworks" src="https://img.shields.io/badge/frameworks-none-brightgreen?style=flat-square">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square">
+  <img alt="Build step" src="https://img.shields.io/badge/build%20step-none-brightgreen?style=flat-square">
+  <img alt="Made with" src="https://img.shields.io/badge/hecho%20con-%E2%9D%A4%20y%20caf%C3%A9-red?style=flat-square">
+</p>
 
-- **HTML5** — estructura de una sola página (`index.html`).
-- **CSS3** — estética Matrix (negro + verde neón), sin librerías de UI: variables CSS, `backdrop-filter`, `repeating-linear-gradient` para scanlines, `radial-gradient` para viñeta, `aspect-ratio`, animaciones `@keyframes` (parpadeo de scanlines, pulso de REC), diseño responsive con `clamp()` y media queries.
-- **JavaScript (ES6+) vanilla** — sin frameworks (no React/Vue/etc.) ni librerías (no jQuery, no p5.js). Toda la lógica en un único módulo con IIFE (`app.js`).
+</div>
 
-APIs del navegador utilizadas:
+---
 
-- **MediaDevices `getUserMedia`** — acceso a la cámara, con manejo de errores por tipo (`NotAllowedError`, `NotFoundError`, `NotReadableError`, navegador sin soporte).
-- **`enumerateDevices`** — listado y cambio entre cámaras disponibles.
-- **Canvas 2D API** — muestreo del frame de video reescalando a una grilla pequeña (truco de downsampling vía `drawImage`), lectura de píxeles con `getImageData`, y renderizado de los caracteres (`fillText`, `shadowBlur`/`shadowColor` para el glow).
-- **`HTMLCanvasElement.captureStream` + `MediaRecorder`** — grabación del efecto ya renderizado como video `.webm`, descargable directamente.
-- **`canvas.toDataURL`** — captura de foto en `.png`.
-- **Fullscreen API** (`requestFullscreen`/`fullscreenchange`) — modo pantalla completa.
-- **`requestAnimationFrame`** — bucle de renderizado en tiempo real.
+## 📖 ¿Qué es esto?
 
-No se usó ningún framework de frontend, gestor de paquetes, bundler (Webpack/Vite) ni backend: son 3 archivos estáticos servibles desde cualquier hosting estático (GitHub Pages, Netlify, XAMPP, etc.).
+`matrix-cam` es una **aplicación web de una sola página** que toma el video de tu cámara y lo transforma en tiempo real en distintos efectos visuales inspirados en Matrix: lluvia de código, ASCII cam, siluetas y contornos. Todo el procesamiento —muestreo de video, cálculo de brillo, renderizado de caracteres— ocurre **en el cliente**, frame a frame, con la API de Canvas 2D. No hay servidor, no hay build, no hay que instalar nada.
 
-## Estructura del proyecto
+## 🛠️ Herramientas y tecnologías usadas
+
+| | Tecnología | Uso en el proyecto |
+|---|---|---|
+| 🧱 | **HTML5** | Estructura semántica de la única página (`index.html`) |
+| 🎨 | **CSS3** | Estética Matrix (negro + verde neón): variables CSS, `backdrop-filter`, gradientes para scanlines/viñeta, `@keyframes`, `aspect-ratio`, diseño responsive |
+| ⚡ | **JavaScript (ES6+) vanilla** | Toda la lógica de la app, sin frameworks ni librerías, en un único módulo (`app.js`) |
+| 🎥 | **`getUserMedia` / `enumerateDevices`** | Acceso a la cámara, manejo de errores por tipo y selector de dispositivo |
+| 🖼️ | **Canvas 2D API** | Downsampling del video vía `drawImage`, lectura de píxeles con `getImageData`, renderizado de glifos con `fillText` + `shadowBlur` (glow) |
+| 🔴 | **`MediaRecorder` + `captureStream`** | Grabación del efecto ya renderizado, exportado como `.webm` |
+| 📸 | **`canvas.toDataURL`** | Captura de foto en `.png` |
+| ⛶ | **Fullscreen API** | Modo pantalla completa |
+| 🔁 | **`requestAnimationFrame`** | Bucle de renderizado en tiempo real |
+
+> Sin React, Vue, jQuery, Webpack, Vite, ni backend de ningún tipo. Son **3 archivos estáticos** que corren en cualquier hosting estático (GitHub Pages, Netlify, XAMPP, etc.).
+
+## ✨ Funcionalidades
+
+### 🎭 Modos de renderizado
+
+| Modo | Descripción |
+|---|---|
+| 🔤 **ASCII CAM** | Grilla de celdas (6–20px), brillo promedio por celda → carácter katakana/número/símbolo, con persistencia (no parpadea cada frame) |
+| 🌧️ **MATRIX RAIN** | Lluvia de código clásica, con múltiples gotas simultáneas por columna, moduladas por el brillo real captado en cada columna |
+| 👤 **SILUETA RAIN** | Solo cae código dentro de tu silueta, detectada comparando contra un fondo calibrado por ti |
+| 🧩 **CONTORNO ASCII** | Dibuja caracteres únicamente en los bordes/contornos detectados, con sensibilidad ajustable |
+
+### 🎨 Color
+
+6 temas: 🟢 verde clásico · 🔵 cian · 🟡 ámbar · 🔴 rojo centinela · 🌈 arcoíris por profundidad · 🎬 color real (RGB muestreado). Más un toggle de **destellos** ✨ y un toggle de **glow** 💡 (activable/desactivable por rendimiento).
+
+### ⚙️ Ajustes
+
+Tamaño de celda · velocidad de lluvia · densidad de lluvia · sensibilidad (silueta/contorno) · espejo 🪞 (selfie) · selector de cámara 🎥.
+
+### 🎁 Extra
+
+📸 Captura de foto (PNG) · 🎬 grabación de video (WebM) · ⛶ pantalla completa · 📊 contador de FPS · ⚠️ manejo de errores de cámara con mensajes claros.
+
+## 🚀 Cómo usarlo
+
+```bash
+git clone https://github.com/RiccijandroUpec/MatrixCAM.git
+```
+
+1. Sirve la carpeta desde `localhost`/`127.0.0.1` o HTTPS — el navegador exige un **contexto seguro** para `getUserMedia`. Con XAMPP: colócala en `htdocs` y ábrela como `http://localhost/matrix/`.
+2. Pulsa **▶ Iniciar cámara** y concede el permiso.
+3. Elige modo, color y ajustes desde el panel de pestañas (`MODO` / `COLOR` / `AJUSTES` / `EXTRA`).
+
+## 📁 Estructura del proyecto
 
 ```
 matrix-cam/
 ├── index.html   # Estructura de la página y controles
 ├── style.css    # Estética Matrix, layout, animaciones
-└── app.js       # Toda la lógica: cámara, muestreo, renderizado, controles
+├── app.js       # Cámara, muestreo, renderizado, controles
+└── banner.svg   # Banner del README
 ```
 
-## Funcionalidades
+## 🌐 Compatibilidad
 
-### Modos de renderizado (combinables con cualquier tema de color)
+Requiere un navegador con soporte de `getUserMedia` y Canvas 2D (Chrome, Firefox, Edge recientes). Para grabar video hace falta además `MediaRecorder`/`captureStream` — Safari tiene soporte parcial de esta última.
 
-- **ASCII CAM** — grilla de celdas (tamaño ajustable 6–20px), brillo promedio por celda, carácter katakana/número/símbolo con persistencia (no parpadea cada frame, se "refresca" cada cierto tiempo).
-- **MATRIX RAIN** — lluvia de código clásica con múltiples gotas simultáneas por columna, velocidad y densidad moduladas por el brillo real de la cámara en cada columna.
-- **SILUETA RAIN** — igual que Rain, pero solo dibuja caracteres donde detecta tu silueta (diferencia contra un fondo calibrado por el usuario con el botón "Calibrar fondo").
-- **CONTORNO ASCII** — dibuja caracteres únicamente en los bordes/contornos detectados (gradiente de brillo entre celdas vecinas), con sensibilidad ajustable.
+---
 
-### Color
-
-6 temas seleccionables: verde clásico, cian, ámbar, rojo centinela, arcoíris por profundidad y color real (RGB muestreado); más un toggle de "destellos" (cabezas/zonas brillantes en blanco) y un toggle de glow (brillo real vía `shadowBlur`, desactivable por rendimiento).
-
-### Ajustes
-
-Tamaño de celda, velocidad de lluvia, densidad de lluvia, sensibilidad (silueta/contorno), espejo (selfie), selector de cámara.
-
-### Extra
-
-Captura de foto (PNG), grabación de video con el efecto aplicado (WebM), pantalla completa, contador de FPS, manejo de errores de cámara con mensajes claros en pantalla.
-
-## Notas
-
-- Requiere un navegador con soporte de `getUserMedia`, Canvas 2D y, para grabar video, `MediaRecorder`/`captureStream` (Chrome, Firefox y Edge recientes lo soportan; Safari tiene soporte parcial).
-- No hay build step: basta con abrir/servir los 3 archivos tal cual.
+<div align="center">
+<sub>🟢 Wake up... the code is real.</sub>
+</div>
