@@ -23,6 +23,7 @@ Sin frameworks. Sin backend. Sin dependencias. Sin subir un solo byte a ningún 
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square">
   <img alt="Build step" src="https://img.shields.io/badge/build%20step-none-brightgreen?style=flat-square">
   <img alt="Made with" src="https://img.shields.io/badge/hecho%20con-%E2%9D%A4%20y%20caf%C3%A9-red?style=flat-square">
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square"></a>
 </p>
 
 </div>
@@ -89,12 +90,17 @@ matrix-cam/
 ├── index.html   # Estructura de la página y controles
 ├── style.css    # Estética Matrix, layout, animaciones
 ├── app.js       # Cámara, muestreo, renderizado, controles
-└── banner.svg   # Banner del README
+├── banner.svg   # Banner del README
+└── LICENSE      # Licencia MIT
 ```
 
 ## 🌐 Compatibilidad
 
 Requiere un navegador con soporte de `getUserMedia` y Canvas 2D (Chrome, Firefox, Edge recientes). Para grabar video hace falta además `MediaRecorder`/`captureStream` — Safari tiene soporte parcial de esta última.
+
+## 📄 Licencia
+
+Este proyecto está bajo la licencia [MIT](./LICENSE) — puedes usarlo, copiarlo y modificarlo libremente, incluso en proyectos comerciales, siempre que mantengas el aviso de copyright.
 
 ---
 
